@@ -4,39 +4,12 @@ import { onLoad } from '@dcloudio/uni-app'
 import { loginApi } from '../../api/h5'
 
 const loading = ref(false)
-const activeDemoUsername = ref('')
 
 const form = reactive({
   username: '',
   password: ''
 })
 
-const demoAccounts = [
-  {
-    username: '20260003',
-    name: '许星河',
-    state: '待填写',
-    stateType: 'normal'
-  },
-  {
-    username: '20260001',
-    name: '苏晴',
-    state: '已交卷',
-    stateType: 'done'
-  },
-  {
-    username: '20260002',
-    name: '陆远',
-    state: '已交卷',
-    stateType: 'done'
-  },
-  {
-    username: '20260004',
-    name: '赵子墨',
-    state: '名单外',
-    stateType: 'muted'
-  }
-]
 
 onLoad(() => {
   const token = uni.getStorageSync('token')
@@ -46,19 +19,6 @@ onLoad(() => {
   }
 })
 
-function applyDemoAccount(account, autoSubmit = false) {
-  activeDemoUsername.value = account.username
-  form.username = account.username
-  form.password = '123456'
-  if (autoSubmit) {
-    submit()
-  } else {
-    uni.showToast({
-      title: `已填入 ${account.name}（${account.username}）`,
-      icon: 'none'
-    })
-  }
-}
 
 async function submit() {
   const username = form.username.trim()
@@ -162,31 +122,6 @@ async function submit() {
       </button>
     </view>
 
-    <view class="demo-section">
-      <view class="demo-title">演示账号（口令 123456）</view>
-      <view class="demo-grid">
-        <view
-          v-for="item in demoAccounts"
-          :key="item.username"
-          class="demo-cell"
-          :class="{ 'is-active': form.username === item.username || activeDemoUsername === item.username }"
-          @tap="applyDemoAccount(item, false)"
-        >
-          <view class="demo-cell-main">
-            <text class="demo-name">{{ item.name }}</text>
-            <text class="demo-id">{{ item.username }}</text>
-          </view>
-          <view class="demo-state-wrap">
-            <text class="demo-state" :class="`state-${item.stateType}`">{{ item.state }}</text>
-            <text class="demo-login-link" @tap.stop="applyDemoAccount(item, true)">一键登录</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <view class="footer-note">
-      本系统为高校软件工程实训模拟数据，结果不作为医学或临床诊断依据。
-    </view>
   </view>
 </template>
 
@@ -272,92 +207,4 @@ async function submit() {
   opacity: 0.85;
 }
 
-.demo-section {
-  margin-top: 64rpx;
-}
-
-.demo-title {
-  color: #525B6B;
-  font-size: 24rpx;
-  margin-bottom: 20rpx;
-}
-
-.demo-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20rpx;
-}
-
-.demo-cell {
-  width: calc(50% - 10rpx);
-  padding: 22rpx 20rpx;
-  border-radius: 10rpx;
-  background: #FFFFFF;
-  border: 1rpx solid #E8EAEE;
-}
-
-.demo-cell.is-active {
-  background: #EFF4FC;
-  border-color: #2055A4;
-}
-
-.demo-cell-main {
-  display: flex;
-  align-items: baseline;
-  gap: 12rpx;
-  margin-bottom: 14rpx;
-}
-
-.demo-name {
-  color: #1A1F2C;
-  font-size: 28rpx;
-  font-weight: 600;
-}
-
-.demo-id {
-  color: #525B6B;
-  font-size: 24rpx;
-  font-variant-numeric: tabular-nums;
-}
-
-.demo-state-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.demo-state {
-  font-size: 22rpx;
-  padding: 4rpx 12rpx;
-  border-radius: 6rpx;
-}
-
-.state-normal {
-  background: #EFF4FC;
-  color: #2055A4;
-}
-
-.state-done {
-  background: #E8F5EE;
-  color: #1E7E4E;
-}
-
-.state-muted {
-  background: #F5F6F8;
-  color: #8A93A2;
-}
-
-.demo-login-link {
-  color: #2055A4;
-  font-size: 22rpx;
-  padding: 4rpx 8rpx;
-}
-
-.footer-note {
-  margin-top: 56rpx;
-  color: #8A93A2;
-  font-size: 22rpx;
-  line-height: 1.7;
-  text-align: center;
-}
 </style>

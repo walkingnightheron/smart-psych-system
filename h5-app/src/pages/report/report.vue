@@ -497,11 +497,6 @@ function goActivities() {
 
         <view v-else-if="aiInterpretation?.available" class="ai-body">
           <view class="ai-content">{{ aiInterpretation.content }}</view>
-          <view class="ai-disclaimer">{{ aiInterpretation.disclaimer }}</view>
-          <view class="ai-meta">
-            <text v-if="aiInterpretation.model" class="ai-meta-item">{{ aiInterpretation.model }}</text>
-            <text v-if="aiInterpretation.generatedAt" class="ai-meta-item">生成于 {{ aiInterpretation.generatedAt }}</text>
-          </view>
         </view>
 
         <view v-else-if="aiInterpretation" class="ai-unavailable">
@@ -972,23 +967,6 @@ function goActivities() {
   font-size: 27rpx;
   line-height: 1.75;
   white-space: pre-wrap;
-}
-
-.ai-disclaimer {
-  margin-top: 20rpx;
-  color: #8A93A2;
-  font-size: 23rpx;
-  line-height: 1.6;
-}
-
-.ai-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16rpx;
-  margin-top: 18rpx;
-  color: #8A93A2;
-  font-size: 21rpx;
-  font-variant-numeric: tabular-nums;
 }
 
 .ai-unavailable {

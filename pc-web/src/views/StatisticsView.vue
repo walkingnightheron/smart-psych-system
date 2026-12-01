@@ -697,15 +697,7 @@ onBeforeUnmount(() => {
                 v-if="row.taskStatus === 'SUCCESS' && row.levelName"
                 size="small"
                 effect="plain"
-                :type="
-                  row.levelCode === 'GOOD'
-                    ? 'success'
-                    : row.levelCode === 'MILD'
-                      ? 'primary'
-                      : row.levelCode === 'MODERATE'
-                        ? 'warning'
-                        : 'danger'
-                "
+                :type="({ GOOD: 'success', NORMAL: 'success', MILD: 'primary', MODERATE: 'warning', HIGH: 'danger', SEVERE: 'danger' })[String(row.levelCode || '').toUpperCase()] || 'info'"
               >
                 {{ row.levelName }}
               </el-tag>

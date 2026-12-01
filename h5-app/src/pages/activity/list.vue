@@ -16,12 +16,6 @@ const profileForm = reactive({
   phone: ''
 })
 
-const showBoundaryPanel = ref(false)
-const boundaryForm = reactive({
-  activityId: '1',
-  reportId: '1'
-})
-
 const avatarChar = computed(() => {
   const name = user.value?.realName || user.value?.username || '学'
   return String(name).trim().charAt(0)
@@ -179,23 +173,6 @@ function goRecordList(sheetId) {
   }
 }
 
-function testUnauthorizedActivity() {
-  const id = String(boundaryForm.activityId || '').trim()
-  if (!id) {
-    uni.showToast({ title: '请输入要测试的活动 ID', icon: 'none' })
-    return
-  }
-  uni.navigateTo({ url: `/pages/survey/fill?activityId=${encodeURIComponent(id)}` })
-}
-
-function testUnauthorizedReport() {
-  const id = String(boundaryForm.reportId || '').trim()
-  if (!id) {
-    uni.showToast({ title: '请输入要测试的报告 ID', icon: 'none' })
-    return
-  }
-  uni.navigateTo({ url: `/pages/report/report?reportId=${encodeURIComponent(id)}` })
-}
 </script>
 
 <template>
@@ -306,46 +283,6 @@ function testUnauthorizedReport() {
         系统仅向活动目标参与名单内的学生展示对应任务。若您已完成历史问卷，可前往「提交记录」查看。
       </view>
       <button class="empty-btn" @tap="loadData(true)">重新检查活动</button>
-    </view>
-
-    <!-- Boundary Test Panel -->
-    <view class="boundary-card">
-      <view class="boundary-header" @tap="showBoundaryPanel = !showBoundaryPanel">
-        <text class="boundary-title">越权访问自测（实训演示用）</text>
-        <text class="boundary-toggle">{{ showBoundaryPanel ? '收起' : '展开' }}</text>
-      </view>
-
-      <view v-if="showBoundaryPanel" class="boundary-body">
-        <view class="boundary-tip">
-          用于答辩演示：如名单外学生（20260004）尝试访问活动 #1，或读取他人报告 #1/#2，观察服务端 HTTP 403 拦截。
-        </view>
-
-        <view class="boundary-row">
-          <text class="boundary-label">活动 ID</text>
-          <input
-            v-model="boundaryForm.activityId"
-            class="boundary-input"
-            type="number"
-            placeholder="例如 1"
-          />
-          <button class="boundary-btn" @tap="testUnauthorizedActivity">测试</button>
-        </view>
-
-        <view class="boundary-row">
-          <text class="boundary-label">报告 ID</text>
-          <input
-            v-model="boundaryForm.reportId"
-            class="boundary-input"
-            type="number"
-            placeholder="例如 1 或 2"
-          />
-          <button class="boundary-btn" @tap="testUnauthorizedReport">测试</button>
-        </view>
-      </view>
-    </view>
-
-    <view class="page-footer">
-      教学模拟评估数据 · 严格执行一人一卷与数据隔离
     </view>
 
     <!-- Edit Profile Modal -->
@@ -734,83 +671,6 @@ function testUnauthorizedReport() {
   color: #2055A4;
   font-size: 26rpx;
   font-weight: 600;
-}
-
-.boundary-card {
-  margin-top: 32rpx;
-  border-radius: 12rpx;
-  background: #FFFFFF;
-  border: 1rpx dashed #E8EAEE;
-  overflow: hidden;
-}
-
-.boundary-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 24rpx 26rpx;
-}
-
-.boundary-title {
-  color: #525B6B;
-  font-size: 24rpx;
-}
-
-.boundary-toggle {
-  color: #2055A4;
-  font-size: 24rpx;
-}
-
-.boundary-body {
-  padding: 0 26rpx 26rpx;
-  border-top: 1rpx solid #F5F6F8;
-}
-
-.boundary-tip {
-  margin-top: 18rpx;
-  color: #8A93A2;
-  font-size: 22rpx;
-  line-height: 1.55;
-}
-
-.boundary-row {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-  margin-top: 18rpx;
-}
-
-.boundary-label {
-  width: 96rpx;
-  color: #525B6B;
-  font-size: 24rpx;
-}
-
-.boundary-input {
-  flex: 1;
-  height: 68rpx;
-  padding: 0 20rpx;
-  border-radius: 8rpx;
-  background: #FAFBFC;
-  border: 1rpx solid #E8EAEE;
-  font-size: 25rpx;
-}
-
-.boundary-btn {
-  padding: 0 24rpx;
-  height: 68rpx;
-  line-height: 68rpx;
-  border-radius: 8rpx;
-  background: #525B6B;
-  color: #FFFFFF;
-  font-size: 23rpx;
-}
-
-.page-footer {
-  margin-top: 40rpx;
-  color: #8A93A2;
-  font-size: 22rpx;
-  text-align: center;
 }
 
 /* Modal */
